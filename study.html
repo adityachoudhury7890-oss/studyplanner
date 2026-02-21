@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Timetable</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef5ff;
+            text-align: center;
+        }
+        h1 {
+            color: #003366;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #cce0ff;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 150px;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Study Timetable Planner</h1>
+
+<input type="text" id="day" placeholder="Day (Mon)">
+<input type="text" id="time" placeholder="Time (5-6)">
+<input type="text" id="subject" placeholder="Subject">
+<br>
+<button onclick="addRow()">Add to Timetable</button>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Subject</th>
+    </tr>
+    <tbody id="tableBody">
+    </tbody>
+</table>
+
+<script>
+function addRow() {
+    let day = document.getElementById("day").value;
+    let time = document.getElementById("time").value;
+    let subject = document.getElementById("subject").value;
+
+    if (day === "" || time === "" || subject === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("tableBody");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = day;
+    row.insertCell(1).innerHTML = time;
+    row.insertCell(2).innerHTML = subject;
+
+    document.getElementById("day").value = "";
+    document.getElementById("time").value = "";
+    document.getElementById("subject").value = "";
+}
+</script>
+
+</body>
+</html>
